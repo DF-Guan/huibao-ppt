@@ -39,3 +39,10 @@ jobs:
             exit 1
           fi
           echo "All regressions green"
+
+      - name: Read-back audit (structure gate)
+        run: |
+          # 不信"我写了",只看文件里到底有什么:注入的 XML 有没有把顺序弄错、
+          # <a:t> 空格会不会被吃掉、幻灯片部件有没有缺
+          python scripts/inspect_deck.py out-brutal.pptx --spec examples/deck-spec.example.json
+          python scripts/inspect_deck.py out-showcase.pptx --spec examples/style-showcase.json

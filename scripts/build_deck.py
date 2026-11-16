@@ -1167,7 +1167,7 @@ def _cell_text(cell, s, size, color, bold=False, align=PP_ALIGN.LEFT, font=YAHEI
     p = tf.paragraphs[0]
     p.alignment = align
     r = p.add_run()
-    r.text = s
+    K.put(r, s)
     r.font.size = Pt(size)
     r.font.bold = bold
     r.font.color.rgb = color

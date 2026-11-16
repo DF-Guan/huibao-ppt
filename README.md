@@ -47,7 +47,8 @@ AI 做 PPT 的三大绝症:**丑得千篇一律**(模板脸)、**错得防不胜
   引导术(样片选美)、诊断表(症状→根因→处方)、自检八问——**规则防灾难,心法出好作品**
 - **艺术字与字体系统**:中西文分离配对(Georgia/宋体/Arial Black/微软雅黑)、
   描边/渐变/竖排/斜体衬线/字距;**数字等高线自动防护**(旧式数字错位自动切字体)
-- **质量三道闸**:preflight 预检(渲染前)→ LINT+错位监测(渲染中)→ 一键导出 PNG 逐页验收(渲染后)
+- **质量三道闸**:preflight 预检(渲染前)→ LINT+错位监测(渲染中)→
+  **读回对账 + 一键导出 PNG 逐页验收**(渲染后)
 - **交互**:可点击目录跳页、返回导航、翻页动效;**每页口播备注**
 - **透明 logo 自动白底**:黑色祸根自动拦截
 
@@ -64,7 +65,10 @@ python scripts/sample.py --title "你的主题" --lead "导语" --stats "38项,�
 python scripts/preflight.py examples/deck-spec.example.json
 python scripts/build_deck.py examples/deck-spec.example.json 输出.pptx --style editorial
 
-# 4. 一键导出 PNG 逐页验收
+# 4. 读回对账:把成品读成文字,和 spec 逐字段核对(渲染器丢字段会被抓住)
+python scripts/inspect_deck.py 输出.pptx --spec examples/deck-spec.example.json
+
+# 5. 导出 PNG + 联络表,先看全册节奏再逐页验收
 python scripts/export_preview.py 输出.pptx preview/
 ```
 
@@ -80,9 +84,10 @@ huibao-ppt/
 │   ├── pptx_kit.py               # 渲染引擎(图元/艺术字/监测器/护栏)
 │   ├── build_deck.py             # 页面生成器(风格驱动)
 │   ├── capacity.py               # 容量预警
-│   ├── preflight.py              # 渲染前预检
+│   ├── preflight.py              # 渲染前预检(含字体保真预警)
+│   ├── inspect_deck.py           # 渲染后读回对账(结构闸 + 内容对账)
 │   ├── sample.py                 # 样片选美工具
-│   └── export_preview.py         # 一键导出 PNG
+│   └── export_preview.py         # 一键导出 PNG + 联络表
 ├── styles/                       # 三套风格令牌(JSON)
 ├── examples/                     # 可改写示例(数据均为虚构演示)
 └── docs/                         # logo 与样张
@@ -92,8 +97,9 @@ huibao-ppt/
 
 - Python 3.10+,依赖 `python-pptx` + `Pillow`(Windows 验收导出另需 `pywin32`)
 - 输出为原生 PPTX:PowerPoint / WPS / LibreOffice 均可打开编辑
-- 字体:默认使用 Windows 常见字体(微软雅黑/Arial/Georgia/宋体/Consolas),
-  跨平台缺字体时会回退,交付前请 `export_preview.py` 目检
+- 字体:默认使用 Windows 常见字体(微软雅黑/Arial/Georgia/宋体/Consolas)。
+  **字体名写进文件,渲染发生在用户的 PowerPoint 里**——本机没装的字体会被静默替换,
+  字宽一变就换行、就溢出,预览图也会跟着骗人。`preflight.py` 会报未装字体,照它提示换字。
 
 ## 许可
 

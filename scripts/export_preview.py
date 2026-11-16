@@ -2,11 +2,13 @@
 """export_preview — 一键导出 PPTX 为 PNG(验收第四阶段的一公里)。
 
 优先 PowerPoint COM(高保真);无 PowerPoint 时尝试 LibreOffice;都没有则给出提示。
+导出后自动拼一张 contact-sheet.png(带页号的联络表)——先看这张看全册节奏,再逐页抠细节。
 
 用法:
     python export_preview.py <成品.pptx> [导出目录]
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -46,6 +48,44 @@ def export_lo(pptx, out_dir):
     return False
 
 
+def contact_sheet(out_dir, cols=4, width=520):
+    """把逐页 PNG 拼成一张带页号的联络表:一眼看全册节奏与主次,不用翻 N 张图。"""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        return None
+    pngs = []
+    for root, _, fs in os.walk(out_dir):
+        for f in fs:
+            if f.lower().endswith((".png", ".jpg")):
+                pngs.append(os.path.join(root, f))
+    if len(pngs) < 2:
+        return None
+    pngs.sort(key=lambda p: int(re.sub(r"\D", "", os.path.basename(p)) or 0))
+    with Image.open(pngs[0]) as im:
+        ratio = im.height / max(im.width, 1)
+    th = int(width * ratio)
+    pad, label_h = 14, 26
+    rows = (len(pngs) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * width + (cols + 1) * pad,
+                              rows * (th + label_h) + (rows + 1) * pad), "white")
+    draw = ImageDraw.Draw(sheet)
+    try:
+        font = ImageFont.load_default(size=18)
+    except TypeError:
+        font = ImageFont.load_default()
+    for i, p in enumerate(pngs):
+        r, c = divmod(i, cols)
+        x = pad + c * (width + pad)
+        y = pad + r * (th + label_h + pad)
+        with Image.open(p) as im:
+            sheet.paste(im.convert("RGB").resize((width, th), Image.LANCZOS), (x, y))
+        draw.text((x + 2, y + th + 4), f"P{i + 1}", fill="#444444", font=font)
+    out = os.path.join(out_dir, "contact-sheet.png")
+    sheet.save(out)
+    return out
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -63,7 +103,10 @@ def main():
         if n == 0:
             print(f"导出命令执行但未找到 PNG,请检查: {out_dir}")
             sys.exit(3)
+        sheet = contact_sheet(out_dir)
         print(f"导出成功: {out_dir} ({n} 张)")
+        if sheet:
+            print(f"联络表(先看这一张): {sheet}")
         sys.exit(0)
     print("未找到 PowerPoint 或 LibreOffice,请用 Office/WPS 手动导出 PNG 验收。")
     sys.exit(2)

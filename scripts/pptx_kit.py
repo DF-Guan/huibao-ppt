@@ -51,6 +51,19 @@ def _tracking(run, pts):
     run._r.get_or_add_rPr().set("spc", str(int(pts * 100)))
 
 
+_XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
+
+
+def put(run, s):
+    """写 run 文本。首尾带空格时必须标 xml:space="preserve",否则 PowerPoint 会把空格吃掉
+    ("95 %" 渲染成 "95%"、数字与单位黏在一起)。所有文本都应走这里,别直接 run.text = ..."""
+    run.text = s
+    if s != s.strip():
+        t = run._r.find(qn("a:t"))
+        if t is not None:
+            t.set(_XML_SPACE, "preserve")
+
+
 def set_alpha(shape, opacity_pct):
     """设置纯色填充的不透明度(0-100)。用于色场/氛围层。"""
     try:
@@ -132,7 +145,7 @@ def _fill_tf(tb, lines, size, color, bold, align, font, anchor, spacing, trackin
         p.alignment = align
         p.line_spacing = spacing
         r = p.add_run()
-        r.text = ln
+        put(r, ln)
         r.font.size = Pt(size)
         r.font.bold = bold
         if color is not None:
@@ -166,7 +179,7 @@ def runs_text(slide, x, y, w, h, runs, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TO
     p.alignment = align
     for txt, size, color, bold, font in runs:
         r = p.add_run()
-        r.text = txt
+        put(r, txt)
         r.font.size = Pt(size)
         r.font.bold = bold
         if color is not None:
@@ -186,7 +199,7 @@ def shape_text(sp, s, size, color, bold=False, align=PP_ALIGN.CENTER, font=YAHEI
         p.alignment = align
         p.line_spacing = spacing
         r = p.add_run()
-        r.text = ln
+        put(r, ln)
         r.font.size = Pt(size)
         r.font.bold = bold
         r.font.color.rgb = color
@@ -351,7 +364,7 @@ def org_node(slide, x, y, w, h, label, fill, tcolor, sub=None, size=13):
     p = tf.paragraphs[0]
     p.alignment = PP_ALIGN.CENTER
     r = p.add_run()
-    r.text = label
+    put(r, label)
     r.font.size = Pt(size)
     r.font.bold = True
     r.font.color.rgb = tcolor
@@ -360,7 +373,7 @@ def org_node(slide, x, y, w, h, label, fill, tcolor, sub=None, size=13):
         p2 = tf.add_paragraph()
         p2.alignment = PP_ALIGN.CENTER
         r2 = p2.add_run()
-        r2.text = sub
+        put(r2, sub)
         r2.font.size = Pt(8)
         r2.font.color.rgb = tcolor
         _set_font(r2, YAHEI)
@@ -509,7 +522,7 @@ def text_art(slide, x, y, w, h, s, size, color, latin=None, ea=None, bold=True,
         p.alignment = align
         p.line_spacing = spacing
         r = p.add_run()
-        r.text = ln
+        put(r, ln)
         r.font.size = Pt(size)
         r.font.bold = bold
         r.font.italic = italic

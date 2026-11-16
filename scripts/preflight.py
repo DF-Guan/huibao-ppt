@@ -23,6 +23,66 @@ if hasattr(sys.stdout, 'reconfigure'):
 
 PLACEHOLDER = re.compile(r"lorem|TODO|TBD|XXX|占位|待补|placeholder", re.I)
 
+# 中文字体在注册表里的英文名(不同 Office 版本命名不一,用子串匹配)
+FONT_ALIAS = {
+    "微软雅黑": ("microsoft yahei", "msyh"),
+    "宋体": ("simsun",),
+    "楷体": ("kaiti", "simkai"),
+    "黑体": ("simhei",),
+}
+
+
+def _installed_fonts():
+    """本机已装字体名(小写拼接)。非 Windows 或无注册表访问时返回 None(不误报)。"""
+    try:
+        import winreg
+    except ImportError:
+        return None
+    blob = []
+    for hive in (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER):
+        try:
+            k = winreg.OpenKey(hive, r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts")
+        except OSError:
+            continue
+        i = 0
+        while True:
+            try:
+                name, _, _ = winreg.EnumValue(k, i)
+            except OSError:
+                break
+            blob.append(name.lower())
+            i += 1
+    return " | ".join(blob) if blob else None
+
+
+def check_fonts(style):
+    """字体保真预警:字体名是写进文件的,真正渲染发生在用户的 PowerPoint 里。
+    本机没装的字体,PowerPoint 会静默替换(字宽不同 → 换行/溢出变化),
+    我们导出的预览图也会跟着骗人。"""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import pptx_kit as K
+    except Exception:
+        return []
+    pairs = K.FONT_PAIRS.get(style)
+    if not pairs:
+        return []
+    installed = _installed_fonts()
+    if installed is None:
+        return []          # 非 Windows:无法判定,宁可不报
+    used = []
+    for role, (latin, ea) in pairs.items():
+        for f in (latin, ea):
+            if f and f not in used:
+                used.append(f)
+    out = []
+    for f in used:
+        keys = FONT_ALIAS.get(f, (f.lower(),))
+        if not any(k in installed for k in keys):
+            out.append(f"字体 {f!r} 本机未安装 → PowerPoint 会静默替换,预览与实际可能不一致;"
+                       f"换成系统自带字体或先装字体再验收")
+    return out
+
 LAYOUTS_REQUIRING = {
     "cover": ["title"], "cover_type": ["title"], "toc": ["items"],
     "stats": ["title", "cards"], "compare": ["title", "before", "after"],
@@ -113,6 +173,7 @@ def check(spec_path):
         warns.append("6 页以上建议加目录页(toc),并开启 interactive")
     if not any(s.get("type") in ("thanks", "ed_cover") for s in slides) and len(slides) > 3:
         warns.append("缺结尾页(thanks) —— 汇报没有收束")
+    warns.extend(check_fonts(style))
     return errors, warns
 
 

@@ -41,7 +41,7 @@ reads right and speaks right.
 - **Typography**: CJK/Latin font pairing, artistic text (stroke / gradient / vertical /
   italic serif / tracking), lining-figure auto-protection for numerals
 - **Three quality gates**: preflight (pre-render) → LINT + alignment monitor (render)
-  → one-command PNG export review (post-render)
+  → read-back audit + one-command PNG export review (post-render)
 - **Interaction**: clickable TOC jumps, back navigation, page transitions,
   speaker notes on every page
 
@@ -57,7 +57,10 @@ python scripts/sample.py --title "Your topic" --lead "One-line intro" --stats "3
 python scripts/preflight.py examples/deck-spec.example.json
 python scripts/build_deck.py examples/deck-spec.example.json out.pptx --style editorial
 
-# Export PNGs for page-by-page review
+# Read the deck back as text and reconcile it field by field against the spec
+python scripts/inspect_deck.py out.pptx --spec examples/deck-spec.example.json
+
+# Export PNGs plus a contact sheet: check the rhythm first, then each page
 python scripts/export_preview.py out.pptx preview/
 ```
 

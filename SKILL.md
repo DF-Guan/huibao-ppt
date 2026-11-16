@@ -8,13 +8,13 @@ description: >-
   「杂志编辑风」(衬线大标题+不对称分栏+反色焦点格,最高审美档)。原生可编辑 PPTX,
   23 种版式覆盖实战(图表/照片墙/logo墙/组织架构/时间线)与艺术(大字封面/金句页/
   章节页/编号图组/错位叠卡/自由版/杂志三件套);中西文字体分离配对、描边/渐变/竖排/
-  斜体衬线等艺术字变换;数字等高线字体自动防护;渲染前 preflight 预检 + 渲染后
-  LINT/错位监测 + PowerPoint 导出逐页验收三道闸;自带可点击目录跳页、翻页动效与
+  斜体衬线等艺术字变换;数字等高线字体自动防护;三道闸:渲染前 preflight 预检 +
+  渲染中 LINT/错位监测 + 渲染后读回对账与 PowerPoint 导出逐页验收;自带可点击目录跳页、翻页动效与
   每页口播备注。当用户要"做汇报PPT/整改汇报/述职/季度总结/公司介绍/生成可编辑PPTX",
   或对已有 PPT 不满意要求优化时使用。Keywords: PPT / presentation / slides /
   deck / report / 汇报 / 述职 / 整改 / 总结 / business review / company profile。
 category: productivity-tools
-version: 1.0.0
+version: 1.1.0
 author: DF
 agent_created: true
 when_to_use: 用户要制作或优化工作汇报/整改验收/述职总结/公司介绍等演示文稿时;
@@ -39,12 +39,13 @@ examples_en:
 
 本 skill 已内置全部实战护栏与思考过程——**按流程走即可,不需要客户二次调教**。
 
-## 快速上手(三步)
+## 快速上手(四步)
 
 ```
-1. python scripts/preflight.py <你的spec.json>     # 预检:零 E 才放行
+1. python scripts/preflight.py <你的spec.json>                      # 预检:零 E 才放行
 2. python scripts/build_deck.py <spec.json> <输出.pptx> [--style brutal|dark_premium|editorial]
-3. 用 PowerPoint 导出 PNG 逐页肉眼验收(见下方命令)
+3. python scripts/inspect_deck.py <输出.pptx> --spec <spec.json>    # 读回对账:E 必须为 0
+4. python scripts/export_preview.py <输出.pptx> <预览目录>          # 导出 PNG + 联络表,逐页目检
 ```
 
 spec 怎么写?复制 `examples/deck-spec.example.json` 改内容即可;版式字段契约查
@@ -88,8 +89,14 @@ spec 怎么写?复制 `examples/deck-spec.example.json` 改内容即可;版式�
 ```
 - [ ] 8. 自检八问(thinking.md §3):主角/结论标题/构图差异/呼吸/整齐/照片完整/
         受众适不适/备注能讲——任一为否就修
-- [ ] 9. python scripts/export_preview.py <成品.pptx> <预览目录> 一键导出 PNG,逐页肉眼复核
-- [ ] 10. 交付:present_files 呈现,说明交互玩法与备注位置
+- [ ] 9. python scripts/inspect_deck.py <成品.pptx> --spec <spec> —— 读回对账:
+        结构 E 必须 0;M(内容没落到页面)逐条确认,要么修渲染器,要么改 spec
+- [ ] 10. python scripts/export_preview.py <成品.pptx> <预览目录> —— 导出 PNG 并拼
+        contact-sheet.png 联络表:**先看联络表看全册节奏**,再逐页抠细节。
+        自己盯代码久了,看到的是"我以为的样子"不是"渲染出来的样子"——
+        看花眼时派一个没读过 spec 的子 agent 只看图回答:"这页主角是谁?哪里别扭?"
+        (它不知道你想做什么,所以只会说真话)
+- [ ] 11. 交付:present_files 呈现,说明交互玩法与备注位置
 ```
 
 ### 用户否决时(禁问"哪里不满意")
@@ -123,7 +130,9 @@ spec 怎么写?复制 `examples/deck-spec.example.json` 改内容即可;版式�
 8. **风格要有证据**:面向特定客户群选风格,要先研究对方的品牌审美(官网/画册/门店),不凭自我想象拍颜色。
 9. **本地化**:面向海外的稿子用目标市场拼写(澳式 colour/customise/standardised),
    中文稿才用中式表达。
-10. **三道闸不过不交付**:preflight(渲染前)→ LINT+错位监测(渲染中)→ COM 导出逐页目检(渲染后)。
+10. **三道闸不过不交付**:preflight(渲染前)→ LINT+错位监测(渲染中)→
+    inspect 读回对账 + COM 导出逐页目检(渲染后)。渲染器丢字段、文件结构被注入的
+    XML 弄坏,都只有读回才看得见——**不信"我写了",只看"文件里到底有什么"**。
 11. **相邻不同版式**:同版式不连排(ed_split/ed_report 除外);长稿每 4-6 页插
     section/big_quote 换气;6 页以上加 toc 并开 interactive。
 12. **文字进框**:lint/capacity 报警就改文案/拆页/换版式,不得硬塞。
@@ -146,7 +155,7 @@ spec 怎么写?复制 `examples/deck-spec.example.json` 改内容即可;版式�
 
 ## 自检必查清单
 
-- [ ] preflight 零 E;LINT 与错位监测零警告
+- [ ] preflight 零 E;LINT 与错位监测零警告;inspect 结构零 E、M 逐条确认过
 - [ ] 每页标题是结论句,每页有口播备注
 - [ ] 每个数字/事实/图片都能在用户材料中找到出处(已逐张核实)
 - [ ] 照片 contain 完整、无裁切;logo 无黑底(引擎已自动合成白底)
@@ -157,11 +166,12 @@ spec 怎么写?复制 `examples/deck-spec.example.json` 改内容即可;版式�
 - 新风格 = `styles/<name>.json`(令牌)+ `FONT_PAIRS` 加一条,不改渲染器。
 - 新版式 = `build_deck.py` 加 `r_<名>` 注册进 RENDERERS + `capacity.py` 的 CAPACITY 标容量 +
   `preflight.py` 的 LAYOUTS_REQUIRING 标必填 + page-archetypes.md 补契约。
-- 一切改动后必须重跑:示例 spec 双风格渲染 + editorial 演示稿渲染,零警告才算完。
+- 一切改动后必须重跑:示例 spec 双风格渲染 + editorial 演示稿渲染,零警告才算完;
+  再用 `inspect_deck.py --spec` 对账,确认没有字段被新渲染器悄悄丢掉。
 
 ## 参考文档
 
-- **审美心法与引导术:`references/thinking.md`(先读)**
+- **审美心法与引导术:`references/thinking.md`(先读;§2.5 禁用清单是红线)**
 - 版式契约与容量:`references/page-archetypes.md`
 - 可改写示例:`examples/deck-spec.example.json`
 - 审美纲领(杂志风)与艺术字变换:见 page-archetypes.md 的 v3/v3.2 章节
