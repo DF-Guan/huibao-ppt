@@ -14,7 +14,7 @@ description: >-
   或对已有 PPT 不满意要求优化时使用。Keywords: PPT / presentation / slides /
   deck / report / 汇报 / 述职 / 整改 / 总结 / business review / company profile。
 category: productivity-tools
-version: 1.1.0
+version: 1.1.1
 author: DF
 agent_created: true
 when_to_use: 用户要制作或优化工作汇报/整改验收/述职总结/公司介绍等演示文稿时;

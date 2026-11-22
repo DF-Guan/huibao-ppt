@@ -42,6 +42,9 @@ def check_slide(idx, sd):
         return []
     warns = []
 
+    if stype in NEW_RULES or stype == "table":
+        return _check_modern(idx, sd, stype, cap)
+
     def field_warn(field, text, key):
         lim = cap.get(key)
         if lim and text and _u(text) > lim:
@@ -97,9 +100,79 @@ CAPACITY.update({
 CAPACITY.update({
     "ed_cover": {"title": 10, "standfirst": 70, "kicker": 24, "issue": 24},
     "ed_split": {"numeral": 3, "title": 18, "quote": 50, "body": 130, "numeral_label": 20},
-    "ed_report": {"title": 14, "focus_big": 5, "focus_label": 10, "focus_text": 60, "footnote": 40},
+    "ed_report": {"title": 26, "focus_big": 5, "focus_label": 20, "focus_text": 60, "footnote": 40},
+    # title 阈值按排版实测标定:报头标题框 9.6in / 23pt ≈ 26 CJK 单位;
+    # focus_label 框 3.8in / 13pt / 单行高 ≈ 20 单位,超过即换行溢出。
 })
 
 CAPACITY.update({"ed_figures": {"num": 6, "label": 12, "sub": 22, "count": (2, 4), "title": 20, "body": 90}})
 
 CAPACITY.update({"table": {"col_head": 10, "cell": 14, "max_cols": 6, "max_rows": 8}})
+
+
+# ---- 新版式容量规则(字段名已逐个对照 build_deck.py 渲染器确认,非猜测) ----
+# scalar: [(spec键, cap键)]; array: (数组键, {元素spec键: cap键}); count: 数量范围对应的数组键
+NEW_RULES = {
+    "cover_type": {"scalar": [("title", "title"), ("subtitle", "subtitle"),
+                              ("kicker", "kicker"), ("ticker", "ticker"), ("body", "body")]},
+    "big_quote": {"scalar": [("quote", "quote"), ("by", "by"), ("note_text", "note_text")]},
+    "section": {"scalar": [("title", "title"), ("subtitle", "subtitle"), ("kicker", "kicker")]},
+    "shot_stack": {"scalar": [("title", "title"), ("body", "body")],
+                   "array": ("items", {"title": "item_title", "text": "item_text"}), "count": "items"},
+    "overlap": {"scalar": [("title", "title")],
+                "array": ("cards", {"title": "card_title", "text": "card_text"}), "count": "cards"},
+    "ed_cover": {"scalar": [("title", "title"), ("standfirst", "standfirst"),
+                            ("kicker", "kicker"), ("issue", "issue")]},
+    "ed_split": {"scalar": [("title", "title"), ("body", "body"), ("quote", "quote"),
+                            ("numeral_label", "numeral_label"), ("kicker", "kicker")]},
+    "ed_report": {"scalar": [("title", "title"), ("focus_big", "focus_big"),
+                             ("focus_label", "focus_label"), ("focus_text", "focus_text"),
+                             ("footnote", "footnote")]},
+    "ed_figures": {"scalar": [("title", "title"), ("body", "body")],
+                   "array": ("figures", {"num": "num", "label": "label", "sub": "sub"}),
+                   "count": "figures"},
+}
+
+
+def _check_modern(idx, sd, stype, cap):
+    """新版式容量检查:标量字段 + 数组元素字段 + 数量范围,table 单列处理。"""
+    warns = []
+
+    def chk(cap_key, val):
+        lim = cap.get(cap_key)
+        if lim and isinstance(val, str) and val:
+            # 多行文本按"最长一行"计:\n 是强制分行,不是把宽度累加。
+            # 容量语义是"这一栏排不排得下",故取各行单位数的最大值。
+            u = max((_u(line) for line in val.split("\n")), default=0)
+            if u > lim:
+                warns.append(f"page{idx} [{stype}] {cap_key} 超容量: {u:.0f} > {lim}")
+
+    if stype == "table":
+        for c in sd.get("columns") or []:
+            chk("col_head", str(c))
+        for row in sd.get("rows") or []:
+            for cell in row:
+                chk("cell", str(cell))
+        mc, mr = cap.get("max_cols"), cap.get("max_rows")
+        if mc and len(sd.get("columns") or []) > mc:
+            warns.append(f"page{idx} [table] 列数 {len(sd['columns'])} > {mc},建议拆表或换版式")
+        if mr and len(sd.get("rows") or []) > mr:
+            warns.append(f"page{idx} [table] 行数 {len(sd['rows'])} > {mr},建议拆页")
+        return warns
+
+    rule = NEW_RULES[stype]
+    for spec_key, cap_key in rule.get("scalar", []):
+        chk(cap_key, sd.get(spec_key))
+    if "array" in rule:
+        arr_key, mapping = rule["array"]
+        items = sd.get(arr_key) or []
+        for it in items:
+            if isinstance(it, dict):
+                for spec_key, cap_key in mapping.items():
+                    chk(cap_key, it.get(spec_key))
+    if "count" in rule:
+        items = sd.get(rule["count"]) or []
+        lo, hi = cap.get("count", (0, 99))
+        if not lo <= len(items) <= hi:
+            warns.append(f"page{idx} [{stype}] 条目数 {len(items)} 超出 {lo}-{hi}")
+    return warns

@@ -33,9 +33,10 @@ jobs:
             done
             python scripts/build_deck.py examples/style-showcase.json out-showcase.pptx
           } 2>&1 | tee build.log
-          # 只匹配真警告(警告行以 "LINT: page" 开头;"LINT: 通过" 是成功提示)
-          if grep -q "^LINT: page" build.log; then
-            echo "::error::LINT warnings detected"
+          # 监控 LINT 溢出警告与 CAPACITY 容量警告(标杆示例应始终零警告)。
+          # "LINT: 通过" 是成功提示,不在匹配内。曾发生容量闸失效 5 天无人知,故纳入监控。
+          if grep -qE "^LINT: (page|CAPACITY)" build.log; then
+            echo "::error::LINT/CAPACITY warnings detected on showcase examples"
             exit 1
           fi
           echo "All regressions green"
