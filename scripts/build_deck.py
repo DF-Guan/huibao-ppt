@@ -99,6 +99,16 @@ def _hair(slide, style, y, x=0.85, w=11.6):
     rect(slide, x, y, w, 0.016, fill=col(style, "line"))
 
 
+def _title_rule(slide, style, y=1.72):
+    """标题区收线(收紧版):brutal 的 _header 已带色牌+粗线收束,不再重复加线;
+    dark/editorial 素标题画一条克制短横线(w=1.6)作视觉收束,不再横贯全页。
+    判据见 thinking.md §2.5:全宽孤线是装饰,短收线才承担结构。"""
+    if style["decor"]["depth"] == "hard_shadow":  # brutal
+        return
+    _hair(slide, style, y, w=1.6)
+
+
+
 def _goldbar(slide, style, x, y, w=1.3):
     rect(slide, x, y, w, 0.045, fill=col(style, "accent"))
 
@@ -288,7 +298,7 @@ def r_chart(slide, spec, ctx):
     _bg(slide, style)
     _header(slide, style, spec.get("kicker", spec["title"]))
     _h1(slide, style, spec["title"])
-    _hair(slide, style, 1.72)
+    _title_rule(slide, style)
     ch_spec = spec["chart"]
     hl = ch_spec.get("highlight_idx")
     add_chart(slide, ch_spec.get("kind", "bar"), ch_spec["categories"], ch_spec.get("series", "值"),
@@ -314,7 +324,7 @@ def r_photo_gallery(slide, spec, ctx):
     _bg(slide, style)
     _header(slide, style, spec.get("kicker", spec["title"]))
     _h1(slide, style, spec["title"])
-    _hair(slide, style, 1.72)
+    _title_rule(slide, style)
     photos = spec["photos"]
     n = len(photos)
     if not 1 <= n <= 6:
@@ -341,7 +351,7 @@ def r_logo_wall(slide, spec, ctx):
     _bg(slide, style)
     _header(slide, style, spec.get("kicker", spec["title"]))
     _h1(slide, style, spec["title"])
-    _hair(slide, style, 1.72)
+    _title_rule(slide, style)
     logo_wall(slide, spec["logos"], 0.85, 2.15, 11.6, 3.4, per_row=spec.get("per_row", 5),
               box_fill=col(style, "card"), box_line=col(style, "line"))
     if spec.get("lead"):
@@ -357,7 +367,7 @@ def r_org_chart(slide, spec, ctx):
     _bg(slide, style)
     _header(slide, style, spec.get("kicker", spec["title"]))
     _h1(slide, style, spec["title"])
-    _hair(slide, style, 1.72)
+    _title_rule(slide, style)
     top = spec["top"]
     org_node(slide, 5.42, 2.05, 2.5, 0.72, top["label"], col(style, "accent"), col(style, "on_ink"))
     mids = spec.get("middle", [])
@@ -419,7 +429,7 @@ def r_timeline(slide, spec, ctx):
     _bg(slide, style)
     _header(slide, style, spec.get("kicker", spec["title"]))
     _h1(slide, style, spec["title"])
-    _hair(slide, style, 1.72)
+    _title_rule(slide, style)
     items = spec["items"]
     n = len(items)
     if not 2 <= n <= 6:
@@ -603,7 +613,7 @@ def r_shot_stack(slide, spec, ctx):
     _bg(slide, style)
     _header(slide, style, spec.get("kicker", spec["title"]))
     _h1(slide, style, spec["title"])
-    _hair(slide, style, 1.72)
+    _title_rule(slide, style)
     items = spec["items"]
     if not 2 <= len(items) <= 4:
         raise ValueError(f"shot_stack 支持 2-4 张, 收到 {len(items)} 张")
@@ -631,7 +641,7 @@ def r_overlap(slide, spec, ctx):
     _bg(slide, style)
     _header(slide, style, spec.get("kicker", spec["title"]))
     _h1(slide, style, spec["title"])
-    _hair(slide, style, 1.72)
+    _title_rule(slide, style)
     cards = spec["cards"]
     if not 2 <= len(cards) <= 4:
         raise ValueError(f"overlap 支持 2-4 张卡, 收到 {len(cards)} 张")
@@ -913,18 +923,36 @@ def r_ed_report_v2(slide, spec, ctx):
          align=PP_ALIGN.RIGHT, font=MONO)
     rect(slide, 0, 1.05, K.PAGE_W, 0.03, fill=col(style, "ink"))
     rect(slide, 0, 1.12, K.PAGE_W, 0.012, fill=col(style, "ink"))
-    # 反色焦点格
-    rect(slide, 0.85, 1.5, 4.4, 4.95, fill=col(style, "ink"))
+    # 反色焦点格:内容在格内垂直居中,消除"上挤下空"
+    GX, GY, GW, GH = 0.85, 1.5, 4.4, 4.95
+    rect(slide, GX, GY, GW, GH, fill=col(style, "ink"))
     fb = spec.get("focus_big", "")
+    fl = spec.get("focus_label", "")
+    ft = spec.get("focus_text", "")
+    # 逐块估算高度(复用 lint 的行数算法),求内容总高后在格内垂直居中
+    blocks = []
     if fb:
         avail = 3.9 * 72 / 64
         fsz = 64 if _em_pub(fb) <= avail else max(34, int(64 * avail / _em_pub(fb)))
-        text_art(slide, 1.15, 1.9, 3.9, 1.5, fb, fsz, col(style, "accent"),
-                 latin=nl, ea=ne, bold=True)
-    if spec.get("focus_label"):
-        text(slide, 1.15, 3.6, 3.8, 0.4, spec["focus_label"], size=13, color=col(style, "on_ink"), bold=True)
-    if spec.get("focus_text"):
-        text(slide, 1.15, 4.1, 3.8, 2.1, spec["focus_text"], size=11, color=C("C9C2B4"), spacing=1.6)
+        blocks.append(("big", fsz * 1.25 / 72 + 0.12, fsz))
+    if fl:
+        blocks.append(("label", 0.4, 0))
+    if ft:
+        upl = max(3.8 * 72 / 11, 1)
+        n_lines = sum(max(1, -(-int(K._cjk_units(ln)) // int(upl))) for ln in ft.split("\n"))
+        blocks.append(("text", n_lines * 11 * 1.6 * 1.28 / 72 + 0.05, 0))
+    gap = 0.3
+    content_h = sum(h for _, h, _ in blocks) + gap * (len(blocks) - 1)
+    y = GY + max(0.0, (GH - content_h) / 2)
+    for kind, h, fsz in blocks:
+        if kind == "big":
+            text_art(slide, 1.15, y, 3.9, h, fb, fsz, col(style, "accent"),
+                     latin=nl, ea=ne, bold=True)
+        elif kind == "label":
+            text(slide, 1.15, y, 3.8, 0.4, fl, size=13, color=col(style, "on_ink"), bold=True)
+        else:
+            text(slide, 1.15, y, 3.8, max(h, 0.4), ft, size=11, color=C("C9C2B4"), spacing=1.6)
+        y += h + gap
     # 不等宽分栏:首栏 1.5 倍宽,带首字下沉
     cols = spec.get("columns", [])
     n = len(cols)
@@ -943,9 +971,9 @@ def r_ed_report_v2(slide, spec, ctx):
             if i == 0 and body:
                 _drop_cap(slide, style, x - 0.02, 2.12, body[0], 30)
                 text(slide, x + 0.62, 2.12, cw - 0.62, 4.2, body[1:], size=11,
-                     color=col(style, "ink"), spacing=1.65)
+                     color=col(style, "ink"), spacing=1.9)
             else:
-                text(slide, x, 2.12, cw, 4.2, body, size=11, color=col(style, "ink"), spacing=1.65)
+                text(slide, x, 2.12, cw, 4.2, body, size=11, color=col(style, "ink"), spacing=1.9)
             x += widths[i]
     if spec.get("footnote"):
         rect(slide, 0.85, 6.7, 11.6, 0.008, fill=col(style, "line"))
@@ -1022,7 +1050,7 @@ def r_table(slide, spec, ctx):
     _bg(slide, style)
     _header(slide, style, spec.get("kicker", spec["title"]))
     _h1(slide, style, spec["title"])
-    _hair(slide, style, 1.72) if style["name"] != "brutal" else rect(slide, 0.6, 1.14, 11.6, 0.05, fill=col(style, "ink"))
+    _title_rule(slide, style)
     columns = spec["columns"]
     rows = spec["rows"]
     if not columns or not rows:
