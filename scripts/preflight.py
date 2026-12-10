@@ -88,7 +88,7 @@ LAYOUTS_REQUIRING = {
     "stats": ["title", "cards"], "compare": ["title", "before", "after"],
     "items": ["title", "items"], "thanks": [],
     "chart": ["title", "chart"], "photo_gallery": ["title", "photos"],
-    "logo_wall": ["title", "logos"], "org_chart": ["title", "top", "middle"],
+    "logo_wall": ["title", "logos"], "org_chart": ["title", "top"],
     "scene": ["title", "image"], "timeline": ["title", "items"],
     "big_quote": ["quote"], "section": ["title"],
     "shot_stack": ["title", "items"], "overlap": ["title", "cards"],
@@ -147,6 +147,15 @@ def check(spec_path):
         for field in LAYOUTS_REQUIRING[stype]:
             if field not in sd or sd[field] in (None, "", []):
                 errors.append(f"{tag} [{stype}] 缺必填字段 {field!r}")
+        # chart 嵌套结构:渲染器无守卫硬取 chart.categories/values,空对象会 KeyError 崩溃
+        if stype == "chart":
+            ch = sd.get("chart")
+            if not isinstance(ch, dict) or not ch.get("categories") or not ch.get("values"):
+                errors.append(f"{tag} [chart] chart 必须是含非空 categories 与 values 数组的对象"
+                              f"(渲染器硬依赖,空对象会在渲染时崩溃)")
+            elif len(ch["categories"]) != len(ch["values"]):
+                warns.append(f"{tag} [chart] categories({len(ch['categories'])}个) 与 "
+                             f"values({len(ch['values'])}个) 数量不一致,图表数据会错位")
         # 占位文本
         blob = json.dumps(sd, ensure_ascii=False)
         m = PLACEHOLDER.search(blob)

@@ -711,112 +711,8 @@ def _serif(style):
     return _fonts(style, "heading")
 
 
-def r_ed_cover(slide, spec, ctx):
-    """杂志封面:报头信息行 + 超大衬线标题 + 导语 + 底部元信息栏。"""
-    style = ctx["style"]
-    _bg(slide, style)
-    hl, he = _serif(style)
-    ql, qe = _fonts(style, "quote")
-    rect(slide, 0.85, 0.8, 11.6, 0.014, fill=col(style, "ink"))
-    text(slide, 0.85, 1.0, 6.0, 0.3, spec.get("kicker", ""), size=11, color=col(style, "accent"),
-         bold=True, tracking=3)
-    text(slide, 7.0, 1.0, 5.45, 0.3, spec.get("issue", ""), size=11, color=col(style, "muted"),
-         align=PP_ALIGN.RIGHT, tracking=1)
-    rect(slide, 0.85, 1.38, 11.6, 0.014, fill=col(style, "ink"))
-    # 超大衬线标题(允许跨过一条发丝线)
-    text_art(slide, 0.8, 2.0, 11.9, 2.5, spec["title"], spec.get("size", 54),
-             col(style, "ink"), latin=hl, ea=he, bold=True, spacing=spec.get("spacing", 1.08),
-             tracking=spec.get("tracking", 0.5))
-    rect(slide, 0.85, 4.72, 11.6, 0.008, fill=col(style, "line"))
-    if spec.get("standfirst"):
-        text_art(slide, 0.85, 4.95, 10.8, 1.2, spec["standfirst"], 15,
-                 col(style, "muted"), latin=ql, ea=qe, bold=False, italic=True, spacing=1.55)
-    # 底部元信息三栏
-    metas = spec.get("meta", [])
-    if metas:
-        rect(slide, 0.85, 6.35, 11.6, 0.014, fill=col(style, "ink"))
-        for i, m in enumerate(metas[:3]):
-            x = 0.85 + i * 3.95
-            text(slide, x, 6.55, 3.6, 0.3, m.get("label", ""), size=9.5, color=col(style, "faint"), tracking=1.5)
-            text(slide, x, 6.85, 3.6, 0.35, m.get("value", ""), size=12, color=col(style, "ink"), bold=True)
-            if i > 0:
-                rect(slide, x - 0.2, 6.55, 0.01, 0.65, fill=col(style, "line"))
-    _note(slide, spec)
 
 
-def r_ed_split(slide, spec, ctx):
-    """不对称分栏:超大首字数字 + 竖发丝线 + 引文 + 正文。"""
-    style = ctx["style"]
-    _bg(slide, style)
-    hl, he = _serif(style)
-    ql, qe = _fonts(style, "quote")
-    nl, ne = _fonts(style, "numeral")
-    text(slide, 0.85, 0.6, 6.0, 0.3, spec.get("kicker", ""), size=11, color=col(style, "accent"),
-         bold=True, tracking=3)
-    # 左栏:超大数字(首字下沉)
-    text_art(slide, 0.7, 1.35, 3.9, 2.4, spec.get("numeral", "01"), spec.get("numeral_size", 130),
-             col(style, "accent"), latin=nl, ea=ne, bold=True, spacing=1.0)
-    if spec.get("numeral_label"):
-        text(slide, 0.85, 3.95, 3.5, 0.6, spec["numeral_label"], size=12, color=col(style, "muted"), spacing=1.4)
-    rect(slide, 4.75, 1.2, 0.014, 5.5, fill=col(style, "ink"))
-    # 右栏:标题 + 引文 + 正文
-    text_art(slide, 5.15, 1.15, 7.3, 1.6, spec["title"], 30, col(style, "ink"),
-             latin=hl, ea=he, bold=True, spacing=1.15)
-    if spec.get("quote"):
-        rect(slide, 5.15, 2.85, 0.05, 1.05, fill=col(style, "accent"))
-        text_art(slide, 5.42, 2.85, 6.9, 1.1, spec["quote"], 14, col(style, "muted"),
-                 latin=ql, ea=qe, bold=False, italic=True, spacing=1.55)
-    if spec.get("body"):
-        rect(slide, 5.15, 4.25, 7.3, 0.008, fill=col(style, "line"))
-        text(slide, 5.15, 4.45, 7.3, 2.2, spec["body"], size=12, color=col(style, "ink"), spacing=1.7)
-    _note(slide, spec)
-
-
-def r_ed_report(slide, spec, ctx):
-    """报纸报道页:报头黑条 + 反色焦点格 + 多栏正文。"""
-    style = ctx["style"]
-    _bg(slide, style)
-    hl, he = _serif(style)
-    # 报头
-    rect(slide, 0, 0, K.PAGE_W, 1.15, fill=col(style, "ink"))
-    text(slide, 0.85, 0.22, 7.0, 0.3, spec.get("kicker", ""), size=10.5, color=col(style, "accent2"),
-         bold=True, tracking=3)
-    text_art(slide, 0.82, 0.5, 9.0, 0.55, spec["title"], 24, col(style, "on_ink"),
-             latin=hl, ea=he, bold=True)
-    text(slide, 10.0, 0.5, 2.45, 0.4, spec.get("date", ""), size=11, color=col(style, "on_ink"),
-         align=PP_ALIGN.RIGHT, font=MONO)
-    # 反色焦点格(左) + 多栏正文(右)
-    rect(slide, 0.85, 1.55, 4.5, 4.9, fill=col(style, "ink"))
-    if spec.get("focus_big"):
-        nl, ne = _fonts(style, "numeral")
-        text_art(slide, 1.15, 1.95, 3.9, 1.5, spec["focus_big"], 52, col(style, "accent"),
-                 latin=nl, ea=ne, bold=True)
-    if spec.get("focus_label"):
-        text(slide, 1.15, 3.55, 3.9, 0.4, spec["focus_label"], size=13, color=col(style, "on_ink"), bold=True)
-    if spec.get("focus_text"):
-        text(slide, 1.15, 4.05, 3.9, 2.1, spec["focus_text"], size=11, color=C("C9C2B4"), spacing=1.6)
-    # 多栏
-    cols = spec.get("columns", [])
-    n = len(cols)
-    if n:
-        cw = (7.15 - (n - 1) * 0.3) / n
-        for i, c in enumerate(cols):
-            x = 5.65 + i * (cw + 0.3)
-            text(slide, x, 1.55, cw, 0.35, c.get("head", ""), size=10.5, color=col(style, "accent"),
-                 bold=True, tracking=1.5)
-            rect(slide, x, 1.92, cw, 0.014, fill=col(style, "ink"))
-            text(slide, x, 2.1, cw, 4.2, c.get("body", ""), size=11, color=col(style, "ink"), spacing=1.65)
-    if spec.get("footnote"):
-        rect(slide, 0.85, 6.7, 11.6, 0.008, fill=col(style, "line"))
-        text(slide, 0.85, 6.85, 11.6, 0.3, spec["footnote"], size=9.5, color=col(style, "faint"))
-    _note(slide, spec)
-
-
-RENDERERS.update({
-    "ed_cover": r_ed_cover,
-    "ed_split": r_ed_split,
-    "ed_report": r_ed_report,
-})
 
 
 
@@ -834,60 +730,6 @@ def _drop_cap(slide, style, x, y, ch, size=42):
              bold=True, spacing=1.0)
 
 
-def r_ed_figures(slide, spec, ctx):
-    """报纸行情式数据行:双线报界 + 发丝线分隔的大数字(无卡片)。"""
-    style = ctx["style"]
-    _bg(slide, style)
-    hl, he = _serif(style)
-    nl, ne = _fonts(style, "numeral")
-    text(slide, 0.85, 0.6, 6.0, 0.3, spec.get("kicker", ""), size=11, color=col(style, "accent"),
-         bold=True, tracking=3)
-    text_art(slide, 0.8, 0.95, 11.7, 0.9, spec["title"], 30, col(style, "ink"),
-             latin=hl, ea=he, bold=True)
-    rect(slide, 0.85, 1.85, 11.6, 0.016, fill=col(style, "ink"))
-    rect(slide, 0.85, 1.92, 11.6, 0.006, fill=col(style, "ink"))
-    figs = spec["figures"]
-    if not 2 <= len(figs) <= 4:
-        raise ValueError(f"ed_figures 支持 2-4 个数字, 收到 {len(figs)} 个")
-    n = len(figs)
-    col_w = 11.6 / n
-
-    def _em(t):
-        u = 0.0
-        for ch in t:
-            o = ord(ch)
-            if o > 0x2E7F:
-                u += 1.0
-            elif ch == " ":
-                u += 0.28
-            elif ch.isdigit():
-                u += 0.56
-            elif ch.isupper():
-                u += 0.72
-            elif ch.islower():
-                u += 0.5
-            else:
-                u += 0.33
-        return u
-
-    for i, f in enumerate(figs):
-        x = 0.85 + i * col_w
-        # 精确宽度自适应:按 em 宽估算,长数字自动缩号防撞邻列
-        avail_em = (col_w - 0.4) * 72 / 46
-        num_size = 46 if _em(f["num"]) <= avail_em else max(28, int(46 * avail_em / _em(f["num"])))
-        text_art(slide, x, 2.35, col_w - 0.35, 1.15, f["num"], num_size, col(style, "ink"),
-                 latin=nl, ea=ne, bold=True)
-        text(slide, x, 3.58, col_w - 0.45, 0.35, f["label"], size=12.5, color=col(style, "ink"), bold=True)
-        if f.get("sub"):
-            text(slide, x, 3.95, col_w - 0.5, 0.75, f["sub"], size=10.5, color=col(style, "muted"), spacing=1.4)
-        if i > 0:
-            rect(slide, x - 0.28, 2.35, 0.008, 2.3, fill=col(style, "line"))
-    rect(slide, 0.85, 5.7, 11.6, 0.008, fill=col(style, "line"))
-    if spec.get("body"):
-        text(slide, 0.85, 5.95, 11.6, 0.9, spec["body"], size=11.5, color=col(style, "ink"), spacing=1.6)
-    if spec.get("source"):
-        text(slide, 0.85, 6.9, 11.6, 0.3, spec["source"], size=9.5, color=col(style, "faint"))
-    _note(slide, spec)
 
 
 def _patch_ed_cover(slide, spec):
@@ -972,7 +814,6 @@ def r_ed_split_v2(slide, spec, ctx):
 RENDERERS.update({
     "ed_cover": r_ed_cover_v2,
     "ed_split": r_ed_split_v2,
-    "ed_figures": r_ed_figures,
 })
 
 

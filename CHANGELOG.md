@@ -2,6 +2,29 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.2] - 2026-12-09
+
+清理死代码 + 预检补缺。所有改动均以"最小输入实证渲染"甄别,只修真问题,不凭静态分析臆断。
+
+### 清理
+- 删除 4 个 v1 死代码渲染器(r_ed_cover / r_ed_split / r_ed_report / r_ed_figures),
+  共 159 行。它们被同名 _v2 覆盖注册、永不执行,属历史演进残留。
+  已同步清理被覆盖的旧 RENDERERS.update 注册行,全回归证明 23 版式零影响。
+
+### 修复(实证发现)
+- `preflight.py` 新增 chart 嵌套校验:渲染器无守卫硬取 `chart.categories`/`chart.values`,
+  空 chart 对象会在渲染时 KeyError 崩溃。此前预检只查 `chart` 键存在,空对象可漏过 → 现已拦截(E)。
+- chart 的 categories 与 values 数量不一致时给 W 警告(图表数据错位,不崩溃但会误导)。
+
+### 改进
+- `org_chart.middle` 从必填松绑为可选:渲染器 `spec.get("middle", [])` 有守卫,
+  实证 top={label} 无 middle 可正常渲染。此前强制填写属误伤用户。
+
+### 方法说明
+- 静态扫描"渲染器 spec[...] 硬依赖 vs preflight 必填"曾报 19 版式缺口,
+  经最小输入逐个真实渲染甄别,**仅 chart 为真缺口**,其余均为 get 守卫的可选项(误报)。
+  未据静态结果盲目加必填,避免预检过度啰嗦。
+
 ## [1.1.1] - 2026-11-22
 
 修复一个潜伏的真实缺陷:**13 个新版式的容量预警形同虚设**。`capacity.py` 末尾虽给
