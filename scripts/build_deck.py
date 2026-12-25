@@ -34,7 +34,9 @@ from pptx_kit import (C, IN, MONO, YAHEI, add_chart, add_notes, add_transition,
                       snap_to_scale, text)
 try:
     import capacity as _cap
-except Exception:
+except Exception as e:
+    # 降级但出声:容量闸失效必须可见,不得静默吞掉(铁律 13)
+    print(f"警告: capacity 模块导入失败({e}),容量预警将失效", file=sys.stderr)
     _cap = None
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -170,9 +172,9 @@ def r_toc(slide, spec, ctx):
     ACC = [col(style, "accent"), col(style, "accent2"), col(style, "accent3"), col(style, "accent")]
     for i, ((cx, cy), item) in enumerate(zip(pos, items)):
         card = _depth_card(slide, style, cx, cy, 5.75, 2.15)
-        n1 = text(slide, cx + 0.22, cy + 0.12, 1.4, 0.65, item["num"], size=32,
+        n1 = text(slide, cx + 0.22, cy + 0.12, 1.4, 0.65, item.get("num", f"{i+1:02d}"), size=32,
                   color=col(style, "ink"), bold=True, font=MONO)
-        n2 = text(slide, cx + 0.22, cy + 0.82, 4.2, 0.5, item["name"], size=19,
+        n2 = text(slide, cx + 0.22, cy + 0.82, 4.2, 0.5, item.get("name") or item.get("title", ""), size=19,
                   color=col(style, "ink"), bold=True)
         n3 = text(slide, cx + 0.22, cy + 1.38, 4.6, 0.32, item.get("desc", ""), size=10.5,
                   color=col(style, "muted"))
@@ -258,8 +260,8 @@ def r_items(slide, spec, ctx):
         y = y0 + i * (h + gap)
         _depth_card(slide, style, 0.75, y, 11.8, h)
         sq = rect(slide, 0.75, y, 0.75, min(0.75, h), fill=col(style, "ink"))
-        shape_text(sq, item["num"], 18, col(style, "on_ink"), bold=True, font=MONO)
-        text(slide, 1.75, y + 0.22, 9.6, 0.55, item["title"], size=19, color=col(style, "ink"), bold=True)
+        shape_text(sq, item.get("num", f"{i+1:02d}"), 18, col(style, "on_ink"), bold=True, font=MONO)
+        text(slide, 1.75, y + 0.22, 9.6, 0.55, item.get("title", ""), size=19, color=col(style, "ink"), bold=True)
         if item.get("desc"):
             text(slide, 1.75, y + 0.9, 9.6, 0.4, item["desc"], size=11.5, color=col(style, "muted"))
         rect(slide, 12.05, y, 0.5, h, fill=ACC[i % 4])

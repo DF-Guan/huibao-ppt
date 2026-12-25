@@ -2,6 +2,23 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.1] - 2026-12-24
+
+全版式最小输入实证:23 个版式只传 preflight 必填字段逐个渲染,21 通过、2 崩溃,精准定位并修复。
+
+### 修复(实证发现)
+- **toc / items 版式最小输入即崩(KeyError 'num')**:条目元素硬取 `item["num"]` 编号字段,
+  但 preflight 未标必填,用户只给标题/描述就崩。修复:`num` 自动编号兜底
+  (`item.get("num", f"{i+1:02d}")`),用户给就用、不给自动 01/02。
+- toc 条目 `name` 兼容 `title` 键;items 条目 `title` 用 `get` 兜底(防崩)。
+
+### 改进
+- `build_deck.py` 的 `_cap = None` 静默降级改为**降级但出声警告**(stderr):
+  capacity 模块导入失败时容量预警失效必须可见(铁律 13,与上次容量闸失灵同类隐患)。
+
+### 文档
+- page-archetypes.md 标注 toc/items 的 `num` 可省(自动 01/02 编号),name 亦可用 title 键。
+
 ## [1.2.0] - 2026-12-10
 
 两项设计拍板落地:标题下细线收紧、ed_report 下半部空白消除。均经三风格出图视觉验证。
