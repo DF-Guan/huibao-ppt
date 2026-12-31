@@ -7,13 +7,13 @@
 收费版上架前脱敏:清除残留的本机路径与用户名,并修一处真 bug。
 
 ### 修复
-- **`sample.py` 的 `--out` 默认值硬编码本机绝对路径**(`D://资料M2//...`)——
+- **`sample.py` 的 `--out` 默认值硬编码本机绝对路径**——
   用户机器上该路径不存在,不传 `--out` 直接崩。改为相对路径 `style-samples.pptx`。
 - 三处本机路径/用户名泄露:
-  - `SKILL.md` 运行环境段的 `C:/Users/ONDA/.../python.exe` → 泛化为 `~/.workbuddy/...`
-  - `docs/make_logo.py` 硬编码 `D://资料M2//...` 输出路径 → 改为脚本同目录
+  - `SKILL.md` 运行环境段的本机用户目录路径 → 泛化为 `~/.workbuddy/...`
+  - `docs/make_logo.py` 硬编码本机输出路径 → 改为脚本同目录
   - `docs/make_logo.py` docstring 的外部参考站名 → 中性化
-- 全包 grep `ONDA|资料M2` 零残留;make_logo 重跑、sample 默认输出、三风格回归均通过。
+- 全包敏感路径扫描零残留;make_logo 重跑、sample 默认输出、三风格回归均通过。
 
 ## [1.2.1] - 2026-12-24
 
