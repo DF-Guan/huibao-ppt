@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/DF-Guan/huibao-ppt/actions/workflows/ci.yml/badge.svg)](https://github.com/DF-Guan/huibao-ppt/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-source--available-orange.svg)](LICENSE)
 [![Styles](https://img.shields.io/badge/styles-3-orange.svg)](styles/)
 [![Layouts](https://img.shields.io/badge/layouts-23-purple.svg)](references/page-archetypes.md)
 
@@ -103,7 +103,9 @@ huibao-ppt/
 
 ## 许可
 
-[MIT](LICENSE) · Copyright (c) 2026 DF · 汇报大师 PPT
+[源码可见 · 商用授权](LICENSE) · Copyright (c) 2026 DF · 汇报大师 PPT
+
+源码公开可读、可学习、可非商业试用;**商用、再分发、转售需取得授权**——请通过官方市场付费获取,或到 [Issues](https://github.com/DF-Guan/huibao-ppt/issues) 联系作者。
 
 项目地址:https://github.com/DF-Guan/huibao-ppt
 

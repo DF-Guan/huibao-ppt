@@ -1,21 +1,39 @@
-MIT License
+huibao-ppt Source-Available License v1.0
+汇报大师 PPT — 源码可见许可 v1.0
 
-Copyright (c) 2026 DF (汇报大师 PPT / huibao-ppt)
+Copyright (c) 2026 DF (汇报大师 PPT / huibao-ppt). All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository is publicly visible for transparency, learning and evaluation.
+本仓库源码公开,供透明审查、学习与评估。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+YOU MAY / 你可以:
+1. View, read and study the source code.
+   查看、阅读、学习源码。
+2. Try the skill for personal, non-commercial evaluation.
+   为个人、非商业目的试用评估。
+3. Reference its design ideas in your own work (without copying the code).
+   在自己的作品中借鉴其设计思路(不复制代码)。
 
+WITHOUT WRITTEN PERMISSION YOU MAY NOT / 未经书面许可不得:
+1. Use this skill, in whole or in part, in any commercial product, paid service,
+   or client deliverable.
+   将本 skill 整体或部分用于任何商业产品、付费服务或交付客户的成果。
+2. Redistribute, publish, sublicense, or sell copies or derivative works —
+   including repackaging it as another skill, plugin or marketplace listing.
+   再分发、发布、转授权、出售副本或衍生作品——包括改头换面后作为其他
+   skill / 插件 / 市场商品上架。
+3. Remove or alter this license or copyright notices.
+   删除或修改本许可与版权声明。
+
+COMMERCIAL LICENSING / 商业授权:
+A commercial license is obtained by purchasing the skill through its official
+marketplace listing, or by contacting the author via the repository's Issues
+page (https://github.com/DF-Guan/huibao-ppt/issues).
+商业授权通过官方市场付费购买,或经仓库 Issues 页联系作者获取。
+
+NO WARRANTY / 免责:
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+本软件按"现状"提供,不附带任何明示或默示担保;作者不对使用本软件产生的
+任何索赔、损害或其他责任负责。

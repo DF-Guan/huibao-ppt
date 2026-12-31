@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/DF-Guan/huibao-ppt/actions/workflows/ci.yml/badge.svg)](https://github.com/DF-Guan/huibao-ppt/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-source--available-orange.svg)](LICENSE)
 
 </div>
 
@@ -66,6 +66,8 @@ python scripts/export_preview.py out.pptx preview/
 
 ## License
 
-[MIT](LICENSE) · Copyright (c) 2026 DF · Report Master PPT
+[Source-available · Commercial license](LICENSE) · Copyright (c) 2026 DF · Report Master PPT
+
+Source is public for reading, learning and non-commercial evaluation. **Commercial use, redistribution and resale require a license** — purchase via the official marketplace, or reach the author via [Issues](https://github.com/DF-Guan/huibao-ppt/issues).
 
 Repo: https://github.com/DF-Guan/huibao-ppt · See [README.md](README.md) for the Chinese edition.
