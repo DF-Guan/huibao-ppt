@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""汇报大师 PPT 专属图标(学 Grokbot Icon 极简纪律, PIL 精确绘制)。
+"""汇报大师 PPT 专属图标(极简几何纪律, PIL 精确绘制)。
 
-设计语言(参考 grokbot-icon-studio):
+设计语言:
 - 近黑圆角方底 #18191B,暖白几何字 #F7F5F0
 - 全画布 4 个形状,20% 安全边距,零渐变零阴影
 概念「画框中的幻灯片」:
@@ -9,6 +9,7 @@
 - 中央黄铜金圆角矩形 = 幻灯片
 - 金块内近黑三角 = 播放/汇报
 """
+import os
 from PIL import Image, ImageDraw
 
 S = 1024  # 母版尺寸
@@ -50,8 +51,8 @@ d.polygon([(cx - tri_w // 2, cy - tri_h // 2),
            (cx - tri_w // 2, cy + tri_h // 2),
            (cx + tri_w // 2, cy)], fill=BG)
 
-im.save(r"D:\资料M2\mywork\WorkBuddy\PPT\.workbuddy\skills\huibao-ppt\docs\logo.png", optimize=True)
+im.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.png"), optimize=True)
 # 512 市场头像(同一构图,无裁切)
 im.resize((512, 512), Image.LANCZOS).save(
-    r"D:\资料M2\mywork\WorkBuddy\PPT\.workbuddy\skills\huibao-ppt\docs\avatar.png", optimize=True)
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "avatar.png"), optimize=True)
 print("logo.png 1024 + avatar.png 512 生成完毕(无 watermark,零裁切)")

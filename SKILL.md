@@ -14,7 +14,7 @@ description: >-
   或对已有 PPT 不满意要求优化时使用。Keywords: PPT / presentation / slides /
   deck / report / 汇报 / 述职 / 整改 / 总结 / business review / company profile。
 category: productivity-tools
-version: 1.2.1
+version: 1.2.2
 author: DF
 agent_created: true
 when_to_use: 用户要制作或优化工作汇报/整改验收/述职总结/公司介绍等演示文稿时;
@@ -57,7 +57,7 @@ spec 怎么写?复制 `examples/deck-spec.example.json` 改内容即可;版式�
 
 ## 运行环境
 
-- 首选托管 venv:`C:/Users/ONDA/.workbuddy/binaries/python/envs/default/Scripts/python.exe`(已装 python-pptx、Pillow)。
+- 首选 WorkBuddy 托管 venv(如 `~/.workbuddy/binaries/python/envs/default/Scripts/python.exe`,按你的系统取路径);需已装 python-pptx、Pillow。
 - 若不可用:任意 Python 3.10+ 建隔离 venv 并 `pip install python-pptx pillow`。**禁止**全局 pip。
 - 脚本一律绝对路径调用,不依赖 CWD。
 

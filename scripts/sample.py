@@ -87,7 +87,7 @@ def main():
     ap.add_argument("--lead", default="一句话导语。", help="导语/正文")
     ap.add_argument("--stats", default="", help="数据,分号分隔,如 '38项,高危清零;214个,权限回收'")
     ap.add_argument("--styles", default="brutal,dark_premium,editorial", help="逗号分隔")
-    ap.add_argument("--out", default=r"D:\资料M2\mywork\WorkBuddy\PPT\outputs\style-samples.pptx")
+    ap.add_argument("--out", default="style-samples.pptx", help="输出文件(默认当前目录)")
     a = ap.parse_args()
     stats = [s.strip() for s in a.stats.split(";") if s.strip()] or ["01", "02", "03"]
     styles = [s.strip() for s in a.styles.split(",") if s.strip()]

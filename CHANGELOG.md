@@ -2,6 +2,19 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.2] - 2026-12-30
+
+收费版上架前脱敏:清除残留的本机路径与用户名,并修一处真 bug。
+
+### 修复
+- **`sample.py` 的 `--out` 默认值硬编码本机绝对路径**(`D://资料M2//...`)——
+  用户机器上该路径不存在,不传 `--out` 直接崩。改为相对路径 `style-samples.pptx`。
+- 三处本机路径/用户名泄露:
+  - `SKILL.md` 运行环境段的 `C:/Users/ONDA/.../python.exe` → 泛化为 `~/.workbuddy/...`
+  - `docs/make_logo.py` 硬编码 `D://资料M2//...` 输出路径 → 改为脚本同目录
+  - `docs/make_logo.py` docstring 的外部参考站名 → 中性化
+- 全包 grep `ONDA|资料M2` 零残留;make_logo 重跑、sample 默认输出、三风格回归均通过。
+
 ## [1.2.1] - 2026-12-24
 
 全版式最小输入实证:23 个版式只传 preflight 必填字段逐个渲染,21 通过、2 崩溃,精准定位并修复。
