@@ -19,8 +19,8 @@ author: DF
 agent_created: true
 when_to_use: 用户要制作或优化工作汇报/整改验收/述职总结/公司介绍等演示文稿时;
   三风格(brutal/dark_premium/editorial)×23版式,心法引导与三道质量闸
-description_zh: 专业版:三风格×23版式的原生可编辑PPTX生成器:审美心法引导+三道质量闸,用户一句话就能得到好看、耐看、能讲的汇报。
-description_en: Pro edition — native editable PPTX generator with 3 styles and 23 layouts, aesthetic guidance and three quality gates — one sentence in, a presentable deck out.
+description_zh: 专业版:三风格×23版式的原生可编辑PPTX生成器,含审美心法与三道质量闸;预算有限可先用免费轻享版(huibao-ppt-lite)。
+description_en: Pro edition — native editable PPTX generator with 3 styles and 23 layouts, aesthetic guidance and three quality gates. On a budget? Try the free Lite edition (huibao-ppt-lite).
 examples_zh:
   - 帮我做一份Q3网络安全整改汇报PPT,给管理层看
   - 把这份公司介绍优化一下,要面向澳洲客户,高端大气
