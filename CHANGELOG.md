@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.0.3] - 2026-12-31
+
+**专业版头像加「PRO」版本角标**(右上角黄铜金 pill,几何/主 logo 完全不动)。
+
+- 双版本差异化参照 JetBrains(同构分档)/游戏封面角标/DaVinci「Studio」文字缀:
+  专业版带金「PRO」角标;轻享版保持干净金 logo(基础版锚点,JetBrains/DaVinci 惯例)。
+- `docs/make_logo.py` 新增 `_edition_badge()` 生成器:avatar-pro.png(带角标)/avatar-lite.png(备用);
+  avatar.png 主头像保持不变。
+- 市场卡片小尺寸(96/48px)下角标缩为金点,仍可辨;展示名「专业版」兜底。
+
 ## [2.0.2] - 2026-12-31
 
 **改名 `huibao-ppt` → `huibao-ppt-pro`(作为新的付费资产发布)。**
