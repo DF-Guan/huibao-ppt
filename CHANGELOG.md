@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.0.2] - 2026-12-31
+
+**改名 `huibao-ppt` → `huibao-ppt-pro`(作为新的付费资产发布)。**
+
+平台规则:资产是否付费只能在**发布时**选择,选定后**不可修改**;旧资产
+「汇报大师 PPT」(v1.1.0) 当初以免费发布,无法转付费(官方 FAQ:暂不支持转付费)。
+因此专业版改用新技能名 `huibao-ppt-pro` 重新创建资产,在发布流程中选择「一次性付费」。
+
+- frontmatter `name`: huibao-ppt → **huibao-ppt-pro**;display_name 仍为「汇报大师 PPT 专业版」。
+
 ## [2.0.1] - 2026-12-31
 
 修复轻享版审核驳回:平台质量检测报「资产包缺少必需资源:inspect_deck.py

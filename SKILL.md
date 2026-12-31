@@ -1,5 +1,5 @@
 ---
-name: huibao-ppt
+name: huibao-ppt-pro
 display_name: 汇报大师 PPT 专业版
 display_name_en: Report Master PPT Pro
 description: >-
@@ -14,7 +14,7 @@ description: >-
   或对已有 PPT 不满意要求优化时使用。Keywords: PPT / presentation / slides /
   deck / report / 汇报 / 述职 / 整改 / 总结 / business review / company profile。
 category: productivity-tools
-version: 2.0.1
+version: 2.0.2
 author: DF
 agent_created: true
 when_to_use: 用户要制作或优化工作汇报/整改验收/述职总结/公司介绍等演示文稿时;
