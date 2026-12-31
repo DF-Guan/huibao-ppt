@@ -42,12 +42,21 @@ except Exception as e:
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRANSITION = "push"
 
+# ---------- 版本分档:轻享版(Lite) / 专业版(Pro) ----------
+# Pro 专属版式与风格。轻享版打包时会裁掉其实现,此名单用于给出"需升级"的友好提示。
+PRO_LAYOUTS = {"cover_type", "logo_wall", "org_chart", "scene", "shot_stack",
+               "overlap", "free", "ed_cover", "ed_split", "ed_report", "ed_figures"}
+PRO_STYLES = {"dark_premium", "editorial"}
+
 
 # ---------- 风格加载 ----------
 
 def load_style(name):
     path = os.path.join(SKILL_DIR, "styles", name + ".json")
     if not os.path.exists(path):
+        if name in PRO_STYLES:
+            raise FileNotFoundError(
+                f"风格 {name!r} 属于 Pro 专业版(当前为轻享版 Lite);升级专业版可解锁")
         raise FileNotFoundError(f"未知风格: {name}(styles/ 下应有 {name}.json)")
     with open(path, encoding="utf-8") as f:
         s = json.load(f)
@@ -485,6 +494,9 @@ def build(spec_path, out_path, style_override=None):
     for sd in slides_spec:
         stype = sd.get("type")
         if stype not in RENDERERS:
+            if stype in PRO_LAYOUTS:
+                raise ValueError(
+                    f"版式 {stype!r} 属于 Pro 专业版(当前为轻享版 Lite);升级专业版可解锁")
             raise ValueError(f"未知页面类型: {stype!r}, 支持: {sorted(RENDERERS)}")
         slide = prs.slides.add_slide(blank)
         if stype == "toc":

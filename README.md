@@ -2,12 +2,12 @@
 
 <img src="docs/logo.png" width="120" alt="汇报大师 PPT logo"/>
 
-# 汇报大师 PPT · huibao-ppt
+# 汇报大师 PPT 专业版 · huibao-ppt
 
 **把汇报内容变成一份零翻车、有性格、可交互的原生可编辑 PPTX。**
 
 [![CI](https://github.com/DF-Guan/huibao-ppt/actions/workflows/ci.yml/badge.svg)](https://github.com/DF-Guan/huibao-ppt/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-source--available-orange.svg)](LICENSE)
 [![Styles](https://img.shields.io/badge/styles-3-orange.svg)](styles/)
 [![Layouts](https://img.shields.io/badge/layouts-23-purple.svg)](references/page-archetypes.md)
@@ -21,6 +21,8 @@
 AI 做 PPT 的三大绝症:**丑得千篇一律**(模板脸)、**错得防不胜防**(错位/溢出/黑底)、
 **讲的时候张不开嘴**(没有口播)。本 skill 用一套"心法 + 引擎 + 护栏"的体系,让用户
 只说一句话,就能得到一份**好看、耐看、能讲**的汇报。
+
+> 免费试用:**轻享版** `huibao-ppt-lite`(1 风格 × 12 基础版式);本仓库为**专业版**(3 风格 × 23 版式)。
 
 ## 三套风格,一键换肤
 

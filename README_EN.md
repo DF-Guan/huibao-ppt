@@ -2,12 +2,12 @@
 
 <img src="docs/logo.png" width="120" alt="Report Master PPT logo"/>
 
-# Report Master PPT · huibao-ppt
+# Report Master PPT Pro · huibao-ppt
 
 **Turn a one-line brief into a native, fully editable, presentation-grade PPTX.**
 
 [![CI](https://github.com/DF-Guan/huibao-ppt/actions/workflows/ci.yml/badge.svg)](https://github.com/DF-Guan/huibao-ppt/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-source--available-orange.svg)](LICENSE)
 
 </div>
@@ -21,6 +21,8 @@ AI-made decks fail three ways: **template-sameness**, **silent breakage**
 you present**. This skill ships an aesthetic methodology, a rendering engine and
 three quality gates, so one sentence in gets you a deck that looks right,
 reads right and speaks right.
+
+> Free trial: the **Lite edition** `huibao-ppt-lite` (1 style × 12 core layouts). This repo is the **Pro edition** (3 styles × 23 layouts).
 
 ## Three styles, one flag apart
 

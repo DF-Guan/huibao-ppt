@@ -1,9 +1,9 @@
 ---
 name: huibao-ppt
-display_name: 汇报大师 PPT
-display_name_en: Report Master PPT
+display_name: 汇报大师 PPT 专业版
+display_name_en: Report Master PPT Pro
 description: >-
-  汇报大师 PPT —— 专为工作汇报/整改验收/述职总结/公司介绍场景打造的演示文稿生成技能。
+  汇报大师 PPT 专业版 —— 专为工作汇报/整改验收/述职总结/公司介绍场景打造的演示文稿生成技能。
   三风格:「新野兽派」(粗黑描边+硬投影+酸性黄)、「深色高级风」(藏青底+黄铜金)、
   「杂志编辑风」(衬线大标题+不对称分栏+反色焦点格,最高审美档)。原生可编辑 PPTX,
   23 种版式覆盖实战(图表/照片墙/logo墙/组织架构/时间线)与艺术(大字封面/金句页/
@@ -14,13 +14,13 @@ description: >-
   或对已有 PPT 不满意要求优化时使用。Keywords: PPT / presentation / slides /
   deck / report / 汇报 / 述职 / 整改 / 总结 / business review / company profile。
 category: productivity-tools
-version: 1.3.0
+version: 2.0.0
 author: DF
 agent_created: true
 when_to_use: 用户要制作或优化工作汇报/整改验收/述职总结/公司介绍等演示文稿时;
   三风格(brutal/dark_premium/editorial)×23版式,心法引导与三道质量闸
-description_zh: 三风格×23版式的原生可编辑PPTX生成器:审美心法引导+三道质量闸,用户一句话就能得到好看、耐看、能讲的汇报。
-description_en: Native editable PPTX generator with 3 styles and 23 layouts, aesthetic guidance and three quality gates — one sentence in, a presentable deck out.
+description_zh: 专业版:三风格×23版式的原生可编辑PPTX生成器:审美心法引导+三道质量闸,用户一句话就能得到好看、耐看、能讲的汇报。
+description_en: Pro edition — native editable PPTX generator with 3 styles and 23 layouts, aesthetic guidance and three quality gates — one sentence in, a presentable deck out.
 examples_zh:
   - 帮我做一份Q3网络安全整改汇报PPT,给管理层看
   - 把这份公司介绍优化一下,要面向澳洲客户,高端大气
@@ -31,11 +31,13 @@ examples_en:
   - I want a performance review PPT but can't pick a style, show me samples first
 ---
 
-# 汇报大师 PPT
+# 汇报大师 PPT · 专业版
 
 把汇报内容变成一份**零翻车、有性格、可交互**的原生可编辑 PPTX。
 
 > **先读心法**:`references/thinking.md` —— 审美五维诊断、引导术(样片选美)、诊断表(症状→根因→处方)、自检八问、迭代法。规则防灾难,心法出好作品。
+
+> 另有免费**轻享版** `huibao-ppt-lite`(1 风格 × 12 基础版式)供试用;本文档为**专业版**(3 风格 × 23 版式)。
 
 本 skill 已内置全部实战护栏与思考过程——**按流程走即可,不需要客户二次调教**。
 
